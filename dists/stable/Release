@@ -1,16 +1,16 @@
 Origin: Hyggshi OS
 Label: Hyggshi OS
 Codename: stable
-Date: Thu, 10 Dec 2026 05:11:33 UTC
+Date: Thu, 10 Dec 2026 05:36:52 UTC
 Architectures: amd64 arm64 armhf
 Components: main
 Description: Official APT repository for Hyggshi OS
 MD5Sum:
- 653a4f74f14d2540e7ec16a93a62536e 1019 main/binary-amd64/Packages
- eaae5bf721549e64ef52208f83a6bf29 617 main/binary-amd64/Packages.gz
+ 893578f3cc3fe286fba91e255f39ffe0 1019 main/binary-amd64/Packages
+ 2299ef430b559183c59157078a7f9425 618 main/binary-amd64/Packages.gz
  854fac05d1523a4893bfe511e82d49b0 125 main/binary-amd64/Release
- 9ecb47a4acd4244b14dc0735c68f8b4e 1019 main/binary-arm64/Packages
- 8dca6b571b70b0bc859ba77739d2959a 617 main/binary-arm64/Packages.gz
+ 474de550b534296c0dca0819dfb40ed1 1019 main/binary-arm64/Packages
+ 1bffa99f96dd32e7b07994a6b1c34bf6 621 main/binary-arm64/Packages.gz
  2c0fcdd7a97300ddb2f6b974d4870ac3 125 main/binary-arm64/Release
  d41d8cd98f00b204e9800998ecf8427e 0 main/binary-armhf/Packages
  7029066c27ac6f5ef18d660d5741979a 20 main/binary-armhf/Packages.gz
@@ -19,11 +19,11 @@ MD5Sum:
  7029066c27ac6f5ef18d660d5741979a 20 main/source/Sources.gz
  a8a6009648d25c4870d09168eb8b6a03 126 main/source/Release
 SHA1:
- cbd21196fa33541149f68ad9033a2a658cf826b5 1019 main/binary-amd64/Packages
- d5f08c2ef95a18ce6d34aed5c3a360e6207575ac 617 main/binary-amd64/Packages.gz
+ 454e1e5c6fa7d5ea4d5450754ef95713d496c91d 1019 main/binary-amd64/Packages
+ 24ebf99e2998c5b04c3ad47e2ed7788fbc602a1f 618 main/binary-amd64/Packages.gz
  3cbb10e4a4a3ba430f4b60d7f127520fcb70b1a6 125 main/binary-amd64/Release
- 805aab5dbfa93f614c9e5d136026f26b2990044c 1019 main/binary-arm64/Packages
- f2a1bd8bf2e12166deafc84a5e1d818cfb68224f 617 main/binary-arm64/Packages.gz
+ 6bb0a0a3361d93ba37892901e4b6c5591762388b 1019 main/binary-arm64/Packages
+ 4cc2733489c4df8917120bb8176a2f82e1c59e0f 621 main/binary-arm64/Packages.gz
  b741354f86b0ad14cefc59d74063d3dc6e1d7b67 125 main/binary-arm64/Release
  da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-armhf/Packages
  46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-armhf/Packages.gz
@@ -32,11 +32,11 @@ SHA1:
  46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/source/Sources.gz
  180359f49d8faadb4b52bf6a238078aa18311f9c 126 main/source/Release
 SHA256:
- 02540e1ea92b8cf47627a843c283a7ecfa506b7f45617feb55d61e0335be8f75 1019 main/binary-amd64/Packages
- 31424408d2212b506c68bc1e7496902ec8d52e6c8b21a01e500f1159d2c8540e 617 main/binary-amd64/Packages.gz
+ e1908f252be5d8a642067c072f5fd3df8d48f0fcd29d5e492fc5334aa51e5861 1019 main/binary-amd64/Packages
+ ccb409e7afab0f806db58c1a75709a247abcae73cebcb229c28f5e361684eb90 618 main/binary-amd64/Packages.gz
  aa6a22a3959e67b302478255df940bdaa398f518e305f93b84a86506d19702fb 125 main/binary-amd64/Release
- 6c4d2818e4a5b778d8dbfc655119ddeae0bf6118ffa062158fdde56777416cae 1019 main/binary-arm64/Packages
- 6697dc07d7fca18a5b8d588910f97c1a927a42d9dbe1b4cf1f8a58326fabe48a 617 main/binary-arm64/Packages.gz
+ daad4d9660976784478a486c9cba2308a0c2fcdccaf4e565b6393cec9db5ce66 1019 main/binary-arm64/Packages
+ 5bf1367429a3f82758471d23aa9c5b6620acd23f91d71aafc3da518a3a7dc954 621 main/binary-arm64/Packages.gz
  eb5ad0ba8b079b23e29e753eff49084c2de14b379b29d1360ad14dd1829b0faa 125 main/binary-arm64/Release
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-armhf/Packages
  59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-armhf/Packages.gz
