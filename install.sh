@@ -1,6 +1,9 @@
 #!/bin/bash
 # Add the Hyggshi OS APT repository.
-#   bash <(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh)
+#   bash <(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh)            # asks which channel
+#   bash <(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh) stable     # stable releases
+#   bash <(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh) insider    # pre-release builds
+# Run it again with the other channel to switch.
 set -euo pipefail
 
 BASE_URL="https://hyggshi-os-foundation.github.io/apt-repo"
@@ -12,9 +15,27 @@ KEYRING="${KEYRING:-/usr/share/keyrings/hyggshi-archive-keyring.gpg}"
 LIST_FILE="${LIST_FILE:-/etc/apt/sources.list.d/hyggshi.list}"
 EXPECTED_FPR="33F527C35036B510FFD10A1078517E50002AC314"
 
+# --- Channel: stable (default) or insider ---
+CHANNEL="${1:-${HYGGSHI_CHANNEL:-}}"
+if [ -z "$CHANNEL" ]; then
+  CHANNEL="stable"
+  if [ -r /dev/tty ] && [ -t 1 ]; then
+    echo "Chọn kênh cập nhật / Choose a channel:"
+    echo "  1) stable   - bản ổn định (khuyến nghị)"
+    echo "  2) insider  - bản thử nghiệm mới nhất, có thể lỗi"
+    printf "Nhập 1 hoặc 2 [1]: "
+    read -r answer < /dev/tty || answer=""
+    case "$answer" in 2|insider|Insider|i|I) CHANNEL="insider" ;; esac
+  fi
+fi
+case "$CHANNEL" in
+  stable|insider) ;;
+  *) echo "Lỗi: kênh '$CHANNEL' không hợp lệ. Dùng 'stable' hoặc 'insider'." >&2; exit 1 ;;
+esac
+
 if [ "$(id -u)" -eq 0 ]; then SUDO=""; else SUDO="sudo"; fi
 
-echo "==> Đang cài đặt Hyggshi OS APT repository..."
+echo "==> Đang cài đặt Hyggshi OS APT repository (kênh: $CHANNEL)..."
 
 for tool in curl gpg; do
   command -v "$tool" >/dev/null 2>&1 || {
@@ -58,7 +79,7 @@ fi
 $SUDO install -m 0644 "$TMP/key.gpg" "$KEYRING"
 
 # --- Add repo source ---
-echo "deb [signed-by=$KEYRING] $BASE_URL stable main" | $SUDO tee "$LIST_FILE" > /dev/null
+echo "deb [signed-by=$KEYRING] $BASE_URL $CHANNEL main" | $SUDO tee "$LIST_FILE" > /dev/null
 
 # --- Update package list ---
 if [ "${HYGGSHI_SKIP_APT_UPDATE:-0}" != "1" ]; then
@@ -66,7 +87,12 @@ if [ "${HYGGSHI_SKIP_APT_UPDATE:-0}" != "1" ]; then
 fi
 
 echo ""
-echo "✅ Hyggshi OS APT repository đã được thêm thành công!"
+echo "✅ Hyggshi OS APT repository đã được thêm thành công! (kênh: $CHANNEL)"
+if [ "$CHANNEL" = "insider" ]; then
+  echo "   Kênh Insider có bản thử nghiệm. Quay lại bản ổn định: chạy lại script với 'stable'."
+else
+  echo "   Muốn thử bản mới nhất: chạy lại script với 'insider'."
+fi
 echo ""
 echo "Các package hiện có thể cài đặt:"
 echo "  sudo apt install nexfetch"

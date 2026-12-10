@@ -23,6 +23,13 @@
     .topbar-sep { color: var(--border); }
     .topbar-crumb { color: var(--muted); font-size: 13px; font-family: var(--mono); }
     .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .channel-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+    .channel-btn { background: var(--tag-bg); border: none; color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 3px 12px; cursor: pointer; }
+    .channel-btn + .channel-btn { border-left: 1px solid var(--border); }
+    .channel-btn:hover { color: var(--text); }
+    .channel-btn.active { background: var(--accent); color: #0d0d0d; font-weight: 600; }
+    .channel-note { display: none; margin-top: 10px; padding: 8px 12px; border: 1px solid var(--border); border-left: 3px solid var(--accent); background: var(--surface); font-size: 12px; color: var(--muted); border-radius: 3px; }
+    .channel-note.show { display: block; }
     .badge { background: var(--tag-bg); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 2px; }
 
     .layout { display: grid; grid-template-columns: 220px 1fr; max-width: 1100px; margin: 0 auto; padding: 32px 24px; gap: 32px; }
@@ -124,7 +131,10 @@
   <span class="topbar-sep">/</span>
   <span class="topbar-crumb">apt-repo</span>
   <div class="topbar-right">
-    <span class="badge">stable</span>
+    <div class="channel-switch" role="group" aria-label="Channel">
+      <button class="channel-btn" id="ch-stable" onclick="setChannel('stable')" title="Bản ổn định / stable releases">Stable</button>
+      <button class="channel-btn" id="ch-insider" onclick="setChannel('insider')" title="Bản thử nghiệm / pre-release builds">Insider</button>
+    </div>
     <span class="badge" id="arch-badge">amd64 · arm64</span>
   </div>
 </div>
@@ -162,7 +172,8 @@
   <main>
     <div class="page-header">
       <div class="page-title">APT Repository — Hyggshi OS</div>
-      <div class="page-sub">Official package repository · Codename: <code>stable</code></div>
+      <div class="page-sub">Official package repository · Codename: <code class="ch-name">stable</code></div>
+      <div class="channel-note" id="channel-note">Kênh <b>Insider</b> gồm cả bản thử nghiệm mới nhất (pre-release), có thể chưa ổn định. Dùng kênh <b>Stable</b> nếu bạn cần độ ổn định.</div>
     </div>
 
     <div class="tabs">
@@ -189,14 +200,14 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">Codename</div>
-          <div class="stat-value" style="font-size:16px;margin-top:4px;">stable</div>
+          <div class="stat-value ch-name" style="font-size:16px;margin-top:4px;">stable</div>
         </div>
       </div>
 
       <div class="section-header"><span class="section-title">Quick install</span></div>
       <div class="code-block" style="margin-bottom:24px;">
-        <span>bash &lt;(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh)</span>
-        <button class="copy-btn" id="copy-quick" onclick="copyCode('copy-quick','bash <(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh)')">copy</button>
+        <span class="cmd-auto">bash &lt;(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh) stable</span>
+        <button class="copy-btn" id="copy-quick" onclick="copyCode('copy-quick', document.querySelector('.cmd-auto').textContent)">copy</button>
       </div>
 
       <div class="section-header"><span class="section-title">Repository info</span></div>
@@ -207,7 +218,7 @@
         </div>
         <div class="file-row" style="display:grid;grid-template-columns:160px 1fr;gap:8px;">
           <span style="color:var(--muted);font-family:var(--mono);font-size:11px;">Codename</span>
-          <span style="font-family:var(--mono);font-size:12px;">stable</span>
+          <span class="ch-name" style="font-family:var(--mono);font-size:12px;">stable</span>
         </div>
         <div class="file-row" style="display:grid;grid-template-columns:160px 1fr;gap:8px;">
           <span style="color:var(--muted);font-family:var(--mono);font-size:11px;">Architectures</span>
@@ -253,8 +264,8 @@
           <div class="step-body">
             <div class="step-label">Run the install script</div>
             <div class="code-block">
-              <span>bash &lt;(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh)</span>
-              <button class="copy-btn" id="copy-auto" onclick="copyCode('copy-auto','bash <(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh)')">copy</button>
+              <span class="cmd-auto">bash &lt;(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh) stable</span>
+              <button class="copy-btn" id="copy-auto" onclick="copyCode('copy-auto', document.querySelector('.cmd-auto').textContent)">copy</button>
             </div>
           </div>
         </div>
@@ -287,8 +298,8 @@
           <div class="step-body">
             <div class="step-label">Add sources.list entry</div>
             <div class="code-block">
-              <span>echo "deb [signed-by=/usr/share/keyrings/hyggshi-archive-keyring.gpg] https://hyggshi-os-foundation.github.io/apt-repo stable main" | sudo tee /etc/apt/sources.list.d/hyggshi.list</span>
-              <button class="copy-btn" id="copy-src" onclick='copyCode("copy-src","echo \"deb [signed-by=/usr/share/keyrings/hyggshi-archive-keyring.gpg] https://hyggshi-os-foundation.github.io/apt-repo stable main\" | sudo tee /etc/apt/sources.list.d/hyggshi.list")'>copy</button>
+              <span id="cmd-src">echo "deb [signed-by=/usr/share/keyrings/hyggshi-archive-keyring.gpg] https://hyggshi-os-foundation.github.io/apt-repo stable main" | sudo tee /etc/apt/sources.list.d/hyggshi.list</span>
+              <button class="copy-btn" id="copy-src" onclick="copyCode('copy-src', document.getElementById('cmd-src').textContent)">copy</button>
             </div>
           </div>
         </div>
@@ -321,26 +332,26 @@
         <a class="file-row" href="install.sh" download>
           <span class="file-name">install.sh</span>
           <span class="file-type">bash</span>
-          <span class="file-size">737 B</span>
+          <span class="file-size">3758 B</span>
           <span class="dl-btn">.sh</span>
         </a>
       </div>
 
       <div class="files-list" style="margin-bottom:20px;">
-        <div class="files-list-header">dists/stable/</div>
-        <a class="file-row" href="dists/stable/InRelease" target="_blank">
+        <div class="files-list-header">dists/<span class="ch-name">stable</span>/</div>
+        <a class="file-row" data-dist="InRelease" href="dists/stable/InRelease" target="_blank">
           <span class="file-name">InRelease</span><span class="file-type">signed</span>
         </a>
-        <a class="file-row" href="dists/stable/Release" target="_blank">
+        <a class="file-row" data-dist="Release" href="dists/stable/Release" target="_blank">
           <span class="file-name">Release</span><span class="file-type">text</span>
         </a>
-        <a class="file-row" href="dists/stable/Release.gpg" download>
+        <a class="file-row" data-dist="Release.gpg" href="dists/stable/Release.gpg" download>
           <span class="file-name">Release.gpg</span><span class="file-type">sig</span>
         </a>
-        <a class="file-row" href="dists/stable/main/binary-amd64/Packages" target="_blank">
+        <a class="file-row" data-dist="main/binary-amd64/Packages" href="dists/stable/main/binary-amd64/Packages" target="_blank">
           <span class="file-name">main/binary-amd64/Packages</span><span class="file-type">index</span>
         </a>
-        <a class="file-row" href="dists/stable/main/binary-arm64/Packages" target="_blank" style="border-bottom:none;">
+        <a class="file-row" data-dist="main/binary-arm64/Packages" href="dists/stable/main/binary-arm64/Packages" target="_blank" style="border-bottom:none;">
           <span class="file-name">main/binary-arm64/Packages</span><span class="file-type">index</span>
         </a>
       </div>
@@ -354,7 +365,7 @@
 <div class="footer">
   <span>hyggshi-os-foundation.github.io/apt-repo</span>
   <span>·</span>
-  <span>stable</span>
+  <span class="ch-name">stable</span>
   <div class="footer-right">
     <a href="https://github.com/Hyggshi-OS-Foundation" target="_blank">Hyggshi OS Foundation</a>
   </div>
@@ -421,6 +432,58 @@ function fmtSize(bytes) {
 let allPackages = {}; // { name: [pkg_amd64, pkg_arm64, ...] }
 let selectedPkg = null;
 
+// ── Channel (stable / insider) ────────────────────────────────────────────
+let CHANNEL = 'stable';
+try {
+  const q = new URLSearchParams(location.search).get('channel');
+  const saved = localStorage.getItem('hyggshi-channel');
+  CHANNEL = ['stable', 'insider'].includes(q) ? q : (['stable', 'insider'].includes(saved) ? saved : 'stable');
+} catch (e) {}
+
+function applyChannel() {
+  document.querySelectorAll('.ch-name').forEach(el => el.textContent = CHANNEL);
+  document.getElementById('ch-stable').classList.toggle('active', CHANNEL === 'stable');
+  document.getElementById('ch-insider').classList.toggle('active', CHANNEL === 'insider');
+  document.getElementById('channel-note').classList.toggle('show', CHANNEL === 'insider');
+  document.querySelectorAll('.cmd-auto').forEach(el => {
+    el.textContent = `bash <(curl -fsSL https://hyggshi-os-foundation.github.io/apt-repo/install.sh) ${CHANNEL}`;
+  });
+  document.getElementById('cmd-src').textContent =
+    `echo "deb [signed-by=/usr/share/keyrings/hyggshi-archive-keyring.gpg] https://hyggshi-os-foundation.github.io/apt-repo ${CHANNEL} main" | sudo tee /etc/apt/sources.list.d/hyggshi.list`;
+  document.querySelectorAll('[data-dist]').forEach(a => {
+    a.href = `dists/${CHANNEL}/${a.dataset.dist}`;
+  });
+}
+
+function setChannel(name) {
+  if (name === CHANNEL) return;
+  CHANNEL = name;
+  try { localStorage.setItem('hyggshi-channel', name); } catch (e) {}
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set('channel', name);
+    history.replaceState(null, '', u);
+  } catch (e) {}
+  applyChannel();
+  reloadPackages();
+}
+
+function reloadPackages() {
+  ['pkg-table-wrap', 'overview-pkg-list'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<div class="loading">Loading packages…</div>';
+  });
+  loadPackages().catch(showLoadError);
+}
+
+function showLoadError(err) {
+  console.error(err);
+  ['pkg-table-wrap','overview-pkg-list','files-deb-wrap'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = `<div class="error-msg">Failed to load packages: ${err.message}</div>`;
+  });
+}
+
 // ── Fetch both arch Packages files ───────────────────────────────────────
 async function loadPackages() {
   const archs = ['amd64', 'arm64'];
@@ -428,7 +491,7 @@ async function loadPackages() {
 
   for (const arch of archs) {
     try {
-      const r = await fetch(`dists/stable/main/binary-${arch}/Packages?_=${Date.now()}`);
+      const r = await fetch(`dists/${CHANNEL}/main/binary-${arch}/Packages?_=${Date.now()}`);
       if (!r.ok) continue;
       const text = await r.text();
       const pkgs = parsePackagesFile(text);
@@ -633,13 +696,8 @@ function renderFilesDeb() {
 }
 
 // ── Boot ──────────────────────────────────────────────────────────────────
-loadPackages().catch(err => {
-  console.error(err);
-  ['pkg-table-wrap','overview-pkg-list','files-deb-wrap'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = `<div class="error-msg">Failed to load packages: ${err.message}</div>`;
-  });
-});
+applyChannel();
+loadPackages().catch(showLoadError);
 </script>
 </body>
 </html>
