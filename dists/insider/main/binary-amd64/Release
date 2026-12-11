@@ -1,0 +1,6 @@
+Archive: insider
+Component: main
+Origin: Hyggshi OS
+Label: Hyggshi OS
+Architecture: amd64
+Description: Official APT repository for Hyggshi OS (Insider channel: pre-release builds)
