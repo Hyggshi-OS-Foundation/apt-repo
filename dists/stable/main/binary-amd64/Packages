@@ -47,16 +47,16 @@ Description: Modern, modular system information tool for Linux
   * Plugin system — load custom .so/.dll modules at runtime
 
 Package: shortcut-manager
-Version: 1.0.0-1
+Version: 1.0.6-1
 Architecture: amd64
 Maintainer: hyggshi <hyggshi@users.noreply.github.com>
-Installed-Size: 301
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6t64 (>= 6.4.0), libqt6gui6t64 (>= 6.4.0), libqt6widgets6t64 (>= 6.3.0), libstdc++6 (>= 5)
-Filename: pool/main/s/shortcut-manager/shortcut-manager_1.0.0-1_amd64.deb
-Size: 97742
-MD5sum: 4325317d701ba386cd1bce15d3f16823
-SHA1: 5cdea7099847d273621cb18da8f8b57211e56577
-SHA256: eaed52a35dcc7f0ef26fd7fe2ffbd7a136cd51643ee9400c77cb895d2930ebc2
+Installed-Size: 321
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.4.0), libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 5)
+Filename: pool/main/s/shortcut-manager/shortcut-manager_1.0.6-1_amd64.deb
+Size: 101394
+MD5sum: 2a93653bd3f9ca92543c7854f3cd5d96
+SHA1: 9984962aa0a25ff878aa6d115886a757c092361c
+SHA256: 43d69cb0971ea1715aa29f31f66eb4b3c88fe038c486463b0f9446674d543746
 Section: utils
 Priority: optional
 Homepage: https://github.com/hyggshi/Shortcut-Manager
