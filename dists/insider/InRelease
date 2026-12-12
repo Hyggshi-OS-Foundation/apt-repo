@@ -4,7 +4,7 @@ Hash: SHA512
 Architectures: amd64 arm64 armhf
 Codename: insider
 Components: main
-Date: Sat, 12 Dec 2026 08:21:38 +0000
+Date: Sat, 12 Dec 2026 08:26:21 +0000
 Description: Official APT repository for Hyggshi OS (Insider channel: pre-release builds)
 Label: Hyggshi OS
 Origin: Hyggshi OS
@@ -63,17 +63,17 @@ SHA512:
  1b46b9b08d5b338be9d732a1724795b2eab63daffde377218727c90857b79fe6a47bceed495117fcde60f7339812ef75ef4c69f82dd79fb69b6cbf8006b521f2               20 main/source/Sources.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEM/Unw1A2tRD/0QoQeFF+UAAqwxQFAmsdBBUACgkQeFF+UAAq
-wxTFTBAA0BkmoHnnjz99HgOdnq7weOBjFYcNYgmTLY1s+wLTTAypT05OTWyuakwv
-zD16nuJZByjKEk9CuNaCtx/E5szCr9qqevxBPaEmzJ2whCKqRMtb90SHkTtr5V7R
-/IniSwIdoS7nzSRMeW5u0iZ4Zv1rf514WYcRIkv43c6uLp9TYQquE4moeam1NiMS
-+Pz/9wMXSfUECE93Mj0/NheNtpO13Or6cJ3SDxN/8+zTvMFtsfy2k+/EGHvMzizc
-TNf0FOaPrWsKB+ltFnZVGS5xD3YeOEnzooDNJwtNM8Ch1sMPUrLieHFbqj2Jh6On
-8QqLpkatli9e0zZDb+/kuAkHz3a2DxMJ/ZuGcyGlapSmdX6UxMaKOHdFN5UQyWYV
-Bn0firhFTIS5MvlI5muLJqLhe/GeRI2MzMj46tiyb3Dnm/0kQ/5/NRoq0EW5HPxA
-JiDh5yean6182UMmWgZATO5VO42DyOMTi2l7DLD3QwrOlzzYG5mfE+PIOEkIOzsb
-m03VggPjTavaEhAovFwB8wX3Uta9/m/VTXsNmTJ85rPNPQv0bJrL7NXEn+XdR9YH
-ZD82iJ6y1sCh+uF7bYYWxVN8i5cFfh9wRRE87AXDUTwPlsKWCUMvmIOu0uaUbWNL
-07fCFE5r4/ntbNioU3NzsMKPzS+yOuuRBuN3EFispVoDTOcSo14=
-=kSaJ
+iQIzBAEBCgAdFiEEM/Unw1A2tRD/0QoQeFF+UAAqwxQFAmsdBS0ACgkQeFF+UAAq
+wxTwBg//VqM59TrCWB1jlXcJMjnS5gqXpzuZXYNZXAtceZSUHt//5l652KHo/+L7
+DNcVO8+sNzz1VyvXF+z0r1VcNFJgzrkSyGgSixqRL1NmVDHJvFVuw8TEQcCXplzU
+Msj6jG6Aj8LIERjBSEBotrj4YH456iokLkJHPOBtI9U0wTCzoRSf2c2zRTPVDmJw
+LbDxQxV3E3iZPgi5ZmyYn4eEXNnwNXfOjCtXc2wk8X6rBmfXZOtRh7KJL2kLx0kG
+BQLBLk/mSGUHw4qiHgG+lsf/DBckUGWu9EzxoYT2ZARsWLf8xStbvY+QalduVpKN
+JRNYDowRoXP0gvsaW67WIeOcvhKaTcNij27mYW069ceHVZTp+qlPxWvcvky1yzcD
+0sgkWzy5GTf7z8Boq1MetZik8oFuHPDyFM62pa670SEwOv0hq4lvY5FyCy2U5ymg
+DVwTn1NbHUQoaqYAOxzUQEAEozgtj14g2x+HXVZrvBHeq40FLSxZSizj7kStI0RE
+hCs1CdzfbcJnnBfVyggWg7HA3uSsqi0q7uyAzuG2RS6vT7dXBtyJQi4Det4pDwH8
+N04AZnCJ0yg8ZrDcL9KR3kUmMSWrnl1AgtsNJAoryVzSgppJWM+rWw5BjEY1TMB+
+z3bC0Dzx0Fy/1IyE/MFQVsQ2KP8tVyKnvTacugtOY+oTgyKfRjQ=
+=zW0S
 -----END PGP SIGNATURE-----
