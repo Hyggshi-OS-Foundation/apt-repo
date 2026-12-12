@@ -73,16 +73,16 @@ Description: Nex Shortcut Manager (NSM) - Linux Desktop Shortcut Manager
   * Pinned favorites and JSON Import/Export backup
 
 Package: updatecenter
-Version: 1.3.0-1
+Version: 1.3.1-1
 Architecture: amd64
 Maintainer: Hyggshi OS <hyggshidev@gmail.com>
-Installed-Size: 399
+Installed-Size: 471
 Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6 (>= 6.4.0) | libqt6core6t64 (>= 6.4.0), libqt6gui6 (>= 6.4.0) | libqt6gui6t64 (>= 6.4.0), libqt6network6 (>= 6.1.2) | libqt6network6t64 (>= 6.1.2), libqt6widgets6 (>= 6.1.2) | libqt6widgets6t64 (>= 6.1.2), libstdc++6 (>= 5)
-Filename: pool/main/u/updatecenter/updatecenter_1.3.0-1_amd64.deb
-Size: 139738
-MD5sum: f32785c5bb83b03efd4f072d9e48bef1
-SHA1: 028104d73d0511b3951a3ca800c5266f7aac3206
-SHA256: 02e4ae254b64787dea80122c5caf8826c80dc7cebce7fb3b70070322d17c0dce
+Filename: pool/main/u/updatecenter/updatecenter_1.3.1-1_amd64.deb
+Size: 161374
+MD5sum: 7871e2557e24733a491586c695e7b31e
+SHA1: 4f0c3265346766d3dcd6f7982fa3b827275d35c7
+SHA256: d8974ef48eb71da550301b952e0629614d17c5f89f3abe50a92557bd8a915a1a
 Section: utils
 Priority: optional
 Description: Graphical Linux system update manager

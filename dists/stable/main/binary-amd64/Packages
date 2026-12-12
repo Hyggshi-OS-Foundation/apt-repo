@@ -1,16 +1,90 @@
+Package: nexcode-ide
+Version: 4.0.2
+Architecture: amd64
+Maintainer: Hyggshi OS major project center <hyggshidev@gmail.com>
+Installed-Size: 340709
+Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, libasound2
+Recommends: libappindicator3-1
+Filename: pool/main/n/nexcode-ide/nexcode-ide_4.0.2_amd64.deb
+Size: 104596350
+MD5sum: e3c80ed1be42526edd80e293ebd30a8d
+SHA1: 1a2efa8fb7f9072064f213e3025498b78df5b821
+SHA256: 071a0f328a3616b1490a4767b91d80919f2cce6d5dd7ae69a4ec12da96e5558b
+Section: devel
+Priority: optional
+Homepage: https://github.com/Hyggshi-OS-project-center/NexCode
+Description:
+  NexCode IDE — desktop code editor
+License: MIT
+Vendor: Hyggshi OS major project center <hyggshidev@gmail.com>
+
+Package: nexfetch
+Version: 1.2.7-1
+Architecture: amd64
+Maintainer: Hyggshi OS Foundation <hyggshidev@gmail.com>
+Installed-Size: 1447
+Depends: libc6 (>= 2.34)
+Recommends: chafa
+Filename: pool/main/n/nexfetch/nexfetch_1.2.7-1_amd64.deb
+Size: 1086612
+MD5sum: 6557eb17c2c9d095936e5e02660fb5d1
+SHA1: d6a0610adc79d3dd917899a141d49bc18c6dead8
+SHA256: 0a223659e71f538bd9c66e2d540257befe38c1f1b8ce66e99343e0f6221eaa05
+Section: utils
+Priority: optional
+Homepage: https://github.com/Hyggshi-OS-Foundation/nexfetch
+Description: Modern, modular system information tool for Linux
+ nexfetch is a cross-platform system information tool similar to
+ neofetch and fastfetch, written in pure C with minimal dependencies.
+ .
+ Features:
+  * Cross-platform — Linux, macOS, and Windows
+  * Modular architecture — 21 built-in modules
+  * Multiple themes — boxed, classic, and modern
+  * Smart logo handling — ASCII and image logos via chafa
+  * Auto-scaling — disables logo on narrow terminals
+  * Configurable — JSON config + CLI flags
+  * Plugin system — load custom .so/.dll modules at runtime
+
+Package: shortcut-manager
+Version: 1.0.0-1
+Architecture: amd64
+Maintainer: hyggshi <hyggshi@users.noreply.github.com>
+Installed-Size: 301
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6t64 (>= 6.4.0), libqt6gui6t64 (>= 6.4.0), libqt6widgets6t64 (>= 6.3.0), libstdc++6 (>= 5)
+Filename: pool/main/s/shortcut-manager/shortcut-manager_1.0.0-1_amd64.deb
+Size: 97742
+MD5sum: 4325317d701ba386cd1bce15d3f16823
+SHA1: 5cdea7099847d273621cb18da8f8b57211e56577
+SHA256: eaed52a35dcc7f0ef26fd7fe2ffbd7a136cd51643ee9400c77cb895d2930ebc2
+Section: utils
+Priority: optional
+Homepage: https://github.com/hyggshi/Shortcut-Manager
+Description: Nex Shortcut Manager (NSM) - Linux Desktop Shortcut Manager
+ A powerful, responsive Qt6 desktop application to scan, create,
+ edit, validate, pin and manage .desktop shortcuts on Linux.
+ Features include:
+  * Automatic scanning of system & user applications
+  * One-click Add/Remove shortcuts from Desktop
+  * In-place shortcut editing (Name, Exec, Icon, Categories)
+  * Visual Icon Picker with search and custom icon files
+  * File and Folder shortcut generator
+  * Validator for Freedesktop Desktop Entry specifications
+  * Pinned favorites and JSON Import/Export backup
+
 Package: updatecenter
 Version: 1.3.1-1
 Architecture: amd64
 Maintainer: Hyggshi OS <hyggshidev@gmail.com>
 Installed-Size: 471
 Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6 (>= 6.4.0) | libqt6core6t64 (>= 6.4.0), libqt6gui6 (>= 6.4.0) | libqt6gui6t64 (>= 6.4.0), libqt6network6 (>= 6.1.2) | libqt6network6t64 (>= 6.1.2), libqt6widgets6 (>= 6.1.2) | libqt6widgets6t64 (>= 6.1.2), libstdc++6 (>= 5)
-Priority: optional
-Section: utils
 Filename: pool/main/u/updatecenter/updatecenter_1.3.1-1_amd64.deb
 Size: 161374
-SHA256: d8974ef48eb71da550301b952e0629614d17c5f89f3abe50a92557bd8a915a1a
-SHA1: 4f0c3265346766d3dcd6f7982fa3b827275d35c7
 MD5sum: 7871e2557e24733a491586c695e7b31e
+SHA1: 4f0c3265346766d3dcd6f7982fa3b827275d35c7
+SHA256: d8974ef48eb71da550301b952e0629614d17c5f89f3abe50a92557bd8a915a1a
+Section: utils
+Priority: optional
 Description: Graphical Linux system update manager
  UpdateCenter is a graphical front-end for APT on Debian/Ubuntu-based
  distributions. It provides a polished Qt 6 GUI for browsing and installing
