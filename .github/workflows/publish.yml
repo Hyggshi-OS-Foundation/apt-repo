@@ -89,6 +89,8 @@ jobs:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           SOURCE_REPO: ${{ github.repository }}
           SOURCE_REF: ${{ github.ref_name }}
+          # keep the 2 newest versions of every package in pool/ (GitHub Pages sites are limited to 1 GB)
+          RETAIN_VERSIONS: "2"
         run: |
           set -euo pipefail
           DEBS=("$PWD"/debs/*.deb)
@@ -96,31 +98,51 @@ jobs:
           git config user.name "Hyggshi CI Bot"
           git config user.email "ci@hyggshi.os"
 
+          # 0 = committed, 2 = nothing to commit, anything else = failure.
+          # Failures are returned explicitly: set -e does not apply inside a function called with ||.
           build_commit() {
-            scripts/rebuild-index.sh --add "${DEBS[@]}"
+            scripts/rebuild-index.sh --add "${DEBS[@]}" || return 1
             git add dists pool
             if git diff --cached --quiet; then
-              return 1
+              return 2
             fi
-            git commit -q -m "Publish $SOURCE_REPO $SOURCE_REF via CI"
+            git commit -q -m "Publish $SOURCE_REPO $SOURCE_REF via CI" || return 1
           }
 
-          build_commit || { echo "No repository changes to commit."; exit 0; }
+          run_build() {
+            local rc=0
+            build_commit || rc=$?
+            case "$rc" in
+              0) ;;
+              2) echo "No repository changes to commit."; exit 0 ;;
+              *) echo "::error::Could not build the APT index (see the messages above)"; exit 1 ;;
+            esac
+          }
+
+          run_build
 
           # Other app repos publish to the same branch. If the push loses the race,
           # start again from the new tip so the index always covers every package.
+          # Any other rejection (file too large, hook declined, permissions) is permanent,
+          # so it fails at once instead of retrying.
           for attempt in 1 2 3 4 5; do
-            if git push origin HEAD:gh-pages; then
+            if out="$(git push origin HEAD:gh-pages 2>&1)"; then
+              echo "$out"
               echo "Published on attempt $attempt."
               git ls-files 'dists/*/main/binary-*/Packages' | while read -r f; do
                 echo "$f: $(grep -c '^Package: ' "$f") package(s)"
               done
               exit 0
             fi
-            echo "Push rejected (attempt $attempt), rebuilding on top of origin/gh-pages..."
+            echo "$out"
+            if ! grep -qiE 'fetch first|non-fast-forward|failed to update ref|cannot lock ref|stale info' <<<"$out"; then
+              echo "::error::Push to gh-pages was rejected and retrying will not help (see the messages above)"
+              exit 1
+            fi
+            echo "gh-pages moved (attempt $attempt), rebuilding on top of origin/gh-pages..."
             git fetch -q origin gh-pages
             git reset -q --hard origin/gh-pages
-            build_commit || { echo "Nothing left to publish."; exit 0; }
+            run_build
             sleep $((attempt * 3))
           done
           echo "::error::Could not push to gh-pages after 5 attempts"
