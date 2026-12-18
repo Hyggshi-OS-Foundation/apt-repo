@@ -1,22 +1,19 @@
 Package: nexcode-ide
-Version: 4.0.2
+Version: 4.1.0
 Architecture: arm64
 Maintainer: Hyggshi OS major project center <hyggshidev@gmail.com>
-Installed-Size: 344868
-Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, libasound2
-Recommends: libappindicator3-1
-Filename: pool/main/n/nexcode-ide/nexcode-ide_4.0.2_arm64.deb
-Size: 99483112
-MD5sum: ac9cf69186a34233836678eee4e9feae
-SHA1: eb3dd4e11a8d413d14fbd8d2a9d2e6343524a723
-SHA256: 8214eaf8061ec2592204b8d07d4aa62ecf7ab76d9c314afaf2fd1b284a57fef6
+Depends: ca-certificates, curl, libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, libasound2
+Filename: pool/main/n/nexcode-ide/nexcode-ide_4.1.0_arm64.deb
+Size: 2144
+MD5sum: 63a0185ed945151022c9ee89c7d1df6b
+SHA1: ed5bdce7257cd1ebc910cbabc242b51e6046a8f4
+SHA256: b59f775efc695082bccdce79d4d6ce69b2243ad77995ffd0467dbdec43484158
 Section: devel
 Priority: optional
-Homepage: https://github.com/Hyggshi-OS-project-center/NexCode
-Description:
-  NexCode IDE — desktop code editor
-License: MIT
-Vendor: Hyggshi OS major project center <hyggshidev@gmail.com>
+Description: NexCode IDE (downloads the application from GitHub Releases)
+ This is a small launcher package. When installed it downloads the full
+ application from the GitHub Release for this version, verifies its
+ SHA-256 checksum, and unpacks it. Network access is required to install.
 
 Package: nexfetch
 Version: 1.2.7-1
