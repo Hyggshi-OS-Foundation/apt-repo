@@ -90,7 +90,6 @@ jobs:
           SOURCE_REPO: ${{ github.repository }}
           SOURCE_REF: ${{ github.ref_name }}
           # keep the 2 newest versions of every package in pool/ (GitHub Pages sites are limited to 1 GB)
-          RETAIN_VERSIONS: "2"
         run: |
           set -euo pipefail
           DEBS=("$PWD"/debs/*.deb)
