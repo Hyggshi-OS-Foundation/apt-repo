@@ -1,13 +1,13 @@
 Package: nexcode-ide
-Version: 4.1.0
+Version: 4.2.0
 Architecture: amd64
 Maintainer: Hyggshi OS major project center <hyggshidev@gmail.com>
 Depends: ca-certificates, curl, libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, libasound2
-Filename: pool/main/n/nexcode-ide/nexcode-ide_4.1.0_amd64.deb
+Filename: pool/main/n/nexcode-ide/nexcode-ide_4.2.0_amd64.deb
 Size: 2144
-MD5sum: af15bc099eb40e29bf22f5ab513620df
-SHA1: d5b92fd7576f170f16016b60533f6ba06ce30b0e
-SHA256: 32ceb6fe4593b1adfcde5421641079e503048d4346a605bd854c88e5f625f8c9
+MD5sum: b174de6bc6ce438522dcb8f32e4ffab0
+SHA1: 5d3f2a45204811dd365f07da95a42d63575e8439
+SHA256: 744b6bf5426963b69096baf0b92852bf13b8a47c687fe465922f4a139b3b7ea9
 Section: devel
 Priority: optional
 Description: NexCode IDE (downloads the application from GitHub Releases)
