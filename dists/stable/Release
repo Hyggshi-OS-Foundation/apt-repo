@@ -1,59 +1,59 @@
 Architectures: amd64 arm64 armhf
 Codename: stable
 Components: main
-Date: Mon, 28 Dec 2026 11:12:02 +0000
+Date: Mon, 28 Dec 2026 12:43:40 +0000
 Description: Official APT repository for Hyggshi OS
 Label: Hyggshi OS
 Origin: Hyggshi OS
 Suite: stable
 MD5Sum:
- aba08de09592a66cefd8378690a46472             4086 main/binary-amd64/Packages
- 711a8df2e3579e6a46e1148cdb64dc19             1954 main/binary-amd64/Packages.gz
+ aacf67595a921b7490c65abec393588a             4086 main/binary-amd64/Packages
+ 59f37b471faed1502b90991f95062f6d             1952 main/binary-amd64/Packages.gz
  0a4cdc25f2046fd7d74bf9bb6c5872bc              141 main/binary-amd64/Release
- d20a763cf32c025f4b33f9f55718bed6             4085 main/binary-arm64/Packages
- 21ef153de4a401921c480f6a060a05f0             1953 main/binary-arm64/Packages.gz
+ b59d7c6ec93772d0f098e365b75d9507             4085 main/binary-arm64/Packages
+ 975cf5e72c06a63bc9a59713766bba39             1951 main/binary-arm64/Packages.gz
  1b0697f3fb23a00f8d85b4c16aacea13              141 main/binary-arm64/Release
- ad4cca4ac8a8ae16cb1f4db50cb33642              775 main/binary-armhf/Packages
- e6b730e33ee18cb0d7a4a482e2f0efb6              522 main/binary-armhf/Packages.gz
+ a95b604e53995151013b978c5cc359ac              775 main/binary-armhf/Packages
+ e93ea46e46c0041e26a94bf0eec8a6ab              522 main/binary-armhf/Packages.gz
  698abe3cad0c0a74aef2412f698d8227              141 main/binary-armhf/Release
  b9a12553357b6336e1af975d717af429              142 main/source/Release
  d41d8cd98f00b204e9800998ecf8427e                0 main/source/Sources
  4a4dd3598707603b3f76a2378a4504aa               20 main/source/Sources.gz
 SHA1:
- 5b18fd24d99ade7f8f04a24a54b5bba195fd5ea0             4086 main/binary-amd64/Packages
- 94a656eb5c7776b2b2e2794807f775e5671518c0             1954 main/binary-amd64/Packages.gz
+ a3ca3e243d105509d194f048579c7987bd831936             4086 main/binary-amd64/Packages
+ 2af317871451d6a1244d47ba7ec0bac96e6edfd0             1952 main/binary-amd64/Packages.gz
  d7309ffbd29383f95aea89257b695a306c8a5e2a              141 main/binary-amd64/Release
- 1c2fe773826c795699141484f29bab7f8327fdc6             4085 main/binary-arm64/Packages
- 302b0b586988cb69a4031879af8459e80ab59a7d             1953 main/binary-arm64/Packages.gz
+ 7b8b842156ec779994f5805c5c53ca21e559a357             4085 main/binary-arm64/Packages
+ 5abb5b9655c27de5cd31530013f6dc3098815bf8             1951 main/binary-arm64/Packages.gz
  9c89d4d242c6fa5ab0f595846ba5de4b0319a7f3              141 main/binary-arm64/Release
- 8aca46d59d66b84e3f83e6928cb1faed0f7184c6              775 main/binary-armhf/Packages
- a88cb469857b29dd896e69570b937082b2df4fc6              522 main/binary-armhf/Packages.gz
+ 3a1152c051935afb781a993f86cef718fa47792c              775 main/binary-armhf/Packages
+ ced5066dd756b559f32fb5f77ac36dc81cf59172              522 main/binary-armhf/Packages.gz
  716e1d3a9ec30be22c411b2406946d06f92ad8a7              141 main/binary-armhf/Release
  c3c8fba21a7b691f90309902c2a151c229a94f90              142 main/source/Release
  da39a3ee5e6b4b0d3255bfef95601890afd80709                0 main/source/Sources
  a0fddd5458378c1bf3c10dd2f5c060d1347741ed               20 main/source/Sources.gz
 SHA256:
- 3c4fd7440edd0375bb747d5f4a573fdcc05fcca38c31bd0e5afe9316e6a23e97             4086 main/binary-amd64/Packages
- 19d6cca3054411220f7f428f29602892d93322d44feae8c93ad788ad9417afe4             1954 main/binary-amd64/Packages.gz
+ c1b8d52e33b31f330fed6e02ce1e712b833e82dc8ff380ad2fbb2dccf1158d9e             4086 main/binary-amd64/Packages
+ 241a9c49db42c91fbe4208b5a02e91aaa0e26ead03ea05c95cc904978cae8eb7             1952 main/binary-amd64/Packages.gz
  9e9c3684a398ef3cc671acc0daca1b4d25d9de86bc18585fb92ac0e379a4b98c              141 main/binary-amd64/Release
- 253aa4c58d6dda47c494b748199e5370110e8ab8dad4ff4d6e974fac9360612d             4085 main/binary-arm64/Packages
- f4424d2875a119f7a92e17dd1307b0e4aebcc4529f1a2b5e4f015dc36293f1ea             1953 main/binary-arm64/Packages.gz
+ 847f91f5a472a1ab0263e516d3810cdbf9a2c8e8398738a0174e41751ad9dd38             4085 main/binary-arm64/Packages
+ a352fde72609f6e14383b301ccdadb3ff5fd22089d888b9e5d89e11a2c852af8             1951 main/binary-arm64/Packages.gz
  ac338e7a92226c4542603e89b83d2b8823493751334f8cb713efa6f0f2a3191a              141 main/binary-arm64/Release
- 25b682ce79a46c986f360e39e513fe5d64ff8d3bd9eabe3f18f5b6898e5b4aca              775 main/binary-armhf/Packages
- 4254945aa35cdc663432d1e5657a2984a42cec7bb43cb8a95ea806e30dbb4f6c              522 main/binary-armhf/Packages.gz
+ 654005ab7b2e05ffacb31d396eb079b95a1a329550d65c8ebaafbc789e55689b              775 main/binary-armhf/Packages
+ fb48c6737857a6f77cf1e131e3e664ba494ca4aa917198d241c54728cbfe35ed              522 main/binary-armhf/Packages.gz
  88f78f460a16ce91d391e1c70ffe5342730b17b5e245882dcf3d27f288c0c301              141 main/binary-armhf/Release
  b1373c77f2c54562c3ef19a0e68f286d75ea2c23db0ec5b12eb97549b705b5cd              142 main/source/Release
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855                0 main/source/Sources
  f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec               20 main/source/Sources.gz
 SHA512:
- beae5c13df7fe4fe5ead3639c3010677addb5023e8f4015545f24f18d2523708c0fe0cee30f9f7c075ac27539eb37fd94551357dbab2d9f738fcf2fa13fc4ba4             4086 main/binary-amd64/Packages
- ef11a61cf46d69aa5fad86b4343c13b557add04d767276e4eaa40acf159a96d0337b3d5b4727166e96175baf0233021dad4aa788f9bdf19064d390fd19ac8194             1954 main/binary-amd64/Packages.gz
+ 88471b55698a6c7851634ada4725cb858f2bee6ad5df4193143b83d266a54bf50ca7f5b8b81fe5305ea39585d39cec94688fe27824706928529418b16515fc2d             4086 main/binary-amd64/Packages
+ f7264a86316fc05eca5821e589b3567d56f7dcb7197f706439fab58a613e336698080ebffe53b09c655cd3ff7027ec3806040d0110fcf09ca8e7e8bb4e61a8d9             1952 main/binary-amd64/Packages.gz
  ecac37177aed8b95bd2090a2130ad1f306c54a49a0a56971edf1893162ebb067072c45dcda3cb6d403ffadec50f91733a18284da5598118efb9e4bd300d01c64              141 main/binary-amd64/Release
- 20afc2d65794ddcee593cf61e7d1f560aef43f3a019e4cb869e6915ef63cc7599407185c953474d0c3e9ccbd9c405a22162460c91006b78b2f786dfea68ae192             4085 main/binary-arm64/Packages
- 7995ab436b8202a12681a2da185bcb157bdcc820515a8d5b6f66ddf2c48489128caf14cd526b00e3e78ee6f8c80bdc319259ba43341410ffc1fa5de179afcaf7             1953 main/binary-arm64/Packages.gz
+ aec21bab0de1d982d60ad5ae553079e0233ee41b417f4f36406457ab0d18419324e6666da255ed9b5ac8b14fcded697aca9913612b1ef23caf06ba772932144b             4085 main/binary-arm64/Packages
+ d78df142101ae30ebbaf9997abb113ab89c2867c47a4fe4b052342bf4d361dc654cf9e7c6e8a52b257274cdcd9c8e1dd5f027eec3f3936385460e2e0ddec33d2             1951 main/binary-arm64/Packages.gz
  7e536cd370d84af01c5bd257123b137d4e4182827db910da1c90a0c1b9fa23efc8034c452adbf481244eb3156e8d6d56174935c3c076b700d4948f28953d8d7c              141 main/binary-arm64/Release
- d6a7791d647c0c482ea11a75b035174498805d9f50e1ba37bee5eb2bed35c6ebb352013c86ed6e0fda14eb7592801dbe7e43c0a99533a88499828312e6b57913              775 main/binary-armhf/Packages
- 38665b82e640388621769aaf5ce09864ac5863745201bdf4a55d9a4c9ae2332a99f58e57cb117ab47f33a77ecb117bae76a99ee4a1b087c8793727a18fe7a649              522 main/binary-armhf/Packages.gz
+ 870288b2c9197821bbc6391e2ae26ac62049f2ec559e8ac1dd250cba251174e3dc3982c5dd8a3add1bde2a196b65eeb8d1781fe4ce9fa0b37eb4e2c491792f3e              775 main/binary-armhf/Packages
+ 05ba0e22b5fca39fdf46e8557e740f5217aa3e2433a2d0c6904bee0ee6c5efd972a7a2f686e022010f48dbece317daf8be0133b34f9f96778ae0a4a3180cfedd              522 main/binary-armhf/Packages.gz
  2cabe96d9f3fae319295288762176eef75d1306a7642186b204616c916d51da280e801e543dd1215bd1c2a6197ba067d3522dadc2d0c47296b0e59f4f583d738              141 main/binary-armhf/Release
  dba30469cb469ccdf2bc68554ded22760f357b764098200db186ccd5ef0a72da50354ad5863cd5681a399519713cb3f1358ffa251482fec33c58dc4b239b7d4b              142 main/source/Release
  cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e                0 main/source/Sources
