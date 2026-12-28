@@ -1,13 +1,13 @@
 Package: nexcode-ide
-Version: 4.2.0
+Version: 4.3.0
 Architecture: arm64
 Maintainer: Hyggshi OS major project center <hyggshidev@gmail.com>
 Depends: ca-certificates, curl, libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, libasound2
-Filename: pool/main/n/nexcode-ide/nexcode-ide_4.2.0_arm64.deb
-Size: 2144
-MD5sum: 31bb6a1d8e1425cf929223b32bd1a5e7
-SHA1: ceaa0cc0a20d12abcf5a9c0e86516bf6d9716097
-SHA256: b7d3058d42304646b3f5ea4883ef778fe3f103fe2f9d8e08d190d61498b24c40
+Filename: pool/main/n/nexcode-ide/nexcode-ide_4.3.0_arm64.deb
+Size: 2148
+MD5sum: 51af89ed82819be2d8b808de49e0a53d
+SHA1: d3f905c8649c5cfe8e622a6fdbe207a7d740acc7
+SHA256: 2b800c4d2e6f29fc6abfb6892b6dc4df3e1195b73065d89ec2d215db45337a7b
 Section: devel
 Priority: optional
 Description: NexCode IDE (downloads the application from GitHub Releases)
